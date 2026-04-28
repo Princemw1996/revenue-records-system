@@ -1,0 +1,330 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background: #f0f2f5;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* ----- LEFT SIDEBAR (professional dark) ----- */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #0a2540 0%, #0f2b3d 100%);
+    color: #e6f3ff;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+    z-index: 10;
+}
+
+.logo-area {
+    padding: 1.8rem 1.5rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    border-bottom: 1px solid #1f4a6e;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    letter-spacing: -0.3px;
+}
+
+.logo-area i {
+    font-size: 1.8rem;
+    color: #4fc3f7;
+}
+
+.logo-area span span {
+    color: #4fc3f7;
+}
+
+.modules-nav {
+    flex: 1;
+    padding: 2rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.nav-item {
+    background: transparent;
+    border: none;
+    color: #cbdbe6;
+    padding: 0.85rem 1.2rem;
+    text-align: left;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-item i {
+    width: 24px;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.nav-item:hover {
+    background: #1e4762;
+    color: white;
+    transform: translateX(2px);
+}
+
+.nav-item.active {
+    background: #2c7da0;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-footer {
+    padding: 1rem 1.2rem;
+    font-size: 0.7rem;
+    border-top: 1px solid #1f4a6e;
+    color: #7f9bb5;
+    text-align: center;
+}
+
+/* ----- MAIN CONTENT (clean white area) ----- */
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem 2rem;
+    background: #f8fafc;
+}
+
+#module-header {
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+#module-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0f2b3d;
+    letter-spacing: -0.4px;
+}
+
+#module-desc {
+    color: #4a627a;
+    margin-top: 0.3rem;
+    font-size: 0.9rem;
+}
+
+/* ----- CRUD FORM (card style) ----- */
+.crud-form {
+    background: white;
+    border-radius: 1.25rem;
+    padding: 1.6rem 1.8rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+    border: 1px solid #eef2f8;
+}
+
+.crud-form h3 {
+    margin-bottom: 1.2rem;
+    color: #1e4057;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.form-grid input, .form-grid select {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #cddfe7;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    transition: 0.15s;
+    background: #fff;
+}
+
+.form-grid input:focus, .form-grid select:focus {
+    border-color: #38bdf8;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(56,189,248,0.1);
+}
+
+.form-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 1rem;
+}
+
+/* ALL BUTTONS SKY BLUE */
+.btn-primary, .btn-secondary, .filter-btn, .search-box button, .export-section button, .action-cell button {
+    background: #1c6585 !important;
+    color: white !important;
+    border: none !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+    margin: 0 0.25rem;
+}
+
+.btn-primary:hover, .btn-secondary:hover, .filter-btn:hover, .search-box button:hover, .export-section button:hover, .action-cell button:hover {
+    background: #1c7097 !important;
+    transform: translateY(-1px);
+}
+
+/* Special case: active filter button (keep sky blue but darker maybe) */
+.filter-btn.active-filter {
+    background: #1c5b78 !important;
+    color: white;
+}
+
+/* Action buttons inside table (edit, payments) - make them sky blue too */
+.action-cell button {
+    background: #175874 !important;
+    padding: 0.3rem 0.8rem !important;
+    border-radius: 8px;
+}
+
+.action-cell button:first-child, .action-cell button:last-child {
+    color: white !important;
+}
+
+/* Ensure cancel buttons (btn-secondary) are also sky blue */
+.btn-secondary {
+    background: #26789b !important;
+}
+
+/* Keep filter bar layout */
+.filter-bar {
+    display: flex;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem 0;
+    justify-content: flex-end;
+}
+
+.filter-btn {
+    background: #1f6989 !important;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+}
+
+/* Search box */
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.search-box input {
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    border: 1px solid #cbd5e1;
+    width: 280px;
+}
+.search-box button {
+    background: #1d617e !important;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+}
+
+/* Export section buttons */
+.export-section button {
+    background: #19698b !important;
+    margin-left: 0.5rem;
+}
+
+/* Data table */
+.data-table {
+    background: white;
+    border-radius: 1.25rem;
+    padding: 1rem 0 1rem 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    border: 1px solid #edf2f7;
+    overflow-x: auto;
+}
+
+.data-table h3 {
+    margin: 0 1rem 1rem 1rem;
+    color: #1e4057;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    padding: 0 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.9rem 0.6rem;
+    border-bottom: 1px solid #ecf3f9;
+}
+
+th {
+    background: #f8fafd;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+tr:hover {
+    background: #fafcff;
+}
+
+/* Table cell text truncation */
+.data-table td, .data-table th {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+}
+
+/* Placeholder card */
+.placeholder-card {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    border: 1px solid #e9f0f5;
+    max-width: 500px;
+    margin-top: 2rem;
+}
+.placeholder-card i {
+    font-size: 2.8rem;
+    color: #9bc6df;
+    margin-bottom: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 780px) {
+    .sidebar { width: 80px; }
+    .logo-area span span, .logo-area span:first-child, .nav-item span, .sidebar-footer { display: none; }
+    .nav-item { justify-content: center; padding: 0.85rem; }
+    .nav-item i { margin: 0; }
+    .main-content { padding: 1rem; }
+}
